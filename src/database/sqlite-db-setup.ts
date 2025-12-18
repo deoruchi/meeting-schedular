@@ -1,12 +1,15 @@
 import sqlite3 from "sqlite3";
 import { Database, open } from "sqlite";
+import path from "path";
 
 let db: Database | null = null;
 export async function initialiseDB() {
-  if (db) return;
+  if (db) return db;
+
+  const dbPath = path.join(process.cwd(), "database.sqlite");
 
   db = await open({
-    filename: "database.sqlite",
+    filename: dbPath,
     driver: sqlite3.Database,
   });
 
@@ -17,17 +20,10 @@ export async function initialiseDB() {
       clerk_user_id TEXT UNIQUE NOT NULL,
       email TEXT,
       username TEXT,
-      role TEXT DEFAULT 'user',
+      role TEXT DEFAULT 'admin',
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
   `);
 
-  return db;
-}
-
-export function getDB() {
-  if (!db) {
-    throw new Error("DB not initialized. Did init-db.step run?");
-  }
   return db;
 }
