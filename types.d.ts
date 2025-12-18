@@ -12,7 +12,8 @@ declare module 'motia' {
   }
 
   interface Handlers {
-    'Auth': ApiRouteHandler<Record<string, unknown>, unknown, never>
+    'UserSignIn': ApiRouteHandler<Record<string, unknown>, unknown, never>
+    'UserSignUp': ApiRouteHandler<Record<string, unknown>, unknown, never>
     'user': ApiRouteHandler<Record<string, unknown>, unknown, never>
   }
     
