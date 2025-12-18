@@ -12,5 +12,23 @@
         "sourceHandlePosition": "right"
       }
     }
+  },
+  {
+    "id": "Intialise DB",
+    "config": {
+      "steps\\initdb.step.ts": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  {
+    "id": "GetData",
+    "config": {
+      "steps\\01-data.step.ts": {
+        "x": -508,
+        "y": -39
+      }
+    }
   }
 ]
