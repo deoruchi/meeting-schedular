@@ -1,6 +1,6 @@
-import { clerkClient } from "@clerk/express";
+import { createClerkClient } from "@clerk/backend";
 import { ApiRouteConfig, Handlers } from "motia";
-import { initialiseDB } from "../src/database/sqlite-db-setup";
+import { getDB } from "../src/database/sqlite-db-setup";
 
 import { z } from "zod";
 
@@ -31,6 +31,10 @@ export const handler: Handlers["UserSignUp"] = async (req, { logger }) => {
 
   // Create the user in Clerk (The Auth Layer)
   let clerkUser;
+  const clerkClient = createClerkClient({
+    secretKey: process.env.CLERK_SECRET_KEY,
+  });
+
   try {
     clerkUser = await clerkClient.users.createUser({
       emailAddress: [email],
@@ -44,15 +48,15 @@ export const handler: Handlers["UserSignUp"] = async (req, { logger }) => {
   }
 
   try {
-    const db = await initialiseDB();
+    const db = await getDB();
 
     if (!db) {
       throw new Error("The database don't exists");
     }
 
     const result = await db.run(
-      "INSERT INTO users (clerk_user_id, username, email) VALUES (?, ?, ?)",
-      [clerkUser.id, username, email]
+      "INSERT INTO users (clerk_user_id, username, email, role) VALUES (?, ?, ?, ?)",
+      [clerkUser.id, username, email, "admin"]
     );
 
     // Verify that the record was actually created
@@ -60,7 +64,7 @@ export const handler: Handlers["UserSignUp"] = async (req, { logger }) => {
       throw new Error("Local database insertion failed: No rows affected");
     }
 
-    logger.info(`New User Synchronized: ${username} saved to SQLite`);
+    logger.info(`New User signed in: ${username}`);
     return {
       status: 201,
       body: {
