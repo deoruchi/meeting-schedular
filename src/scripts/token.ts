@@ -5,7 +5,7 @@ const clerk = createClerkClient({
 });
 
 async function generateToken() {
-  const USER_ID = "user_374G89K6cYK8xHpsWmn76qOVsTx";
+  const USER_ID = "user_379pmfR6BAoOtEyM5XblPloqukA";
   const session = await clerk.sessions.createSession({
     userId: USER_ID,
   });
