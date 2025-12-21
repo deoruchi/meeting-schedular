@@ -39,5 +39,14 @@
         "y": -64
       }
     }
+  },
+  {
+    "id": "admin-dashboard",
+    "config": {
+      "steps\\test.step.ts": {
+        "x": 0,
+        "y": 0
+      }
+    }
   }
 ]
