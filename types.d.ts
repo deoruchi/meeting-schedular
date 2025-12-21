@@ -13,9 +13,12 @@ declare module 'motia' {
 
   interface Handlers {
     'AdminDashboard': ApiRouteHandler<Record<string, unknown>, unknown, never>
+<<<<<<< HEAD
     'BookSession': ApiRouteHandler<Record<string, unknown>, unknown, never>
     'AdminGetBookings': ApiRouteHandler<Record<string, unknown>, unknown, never>
     'AdminDeleteBooking': ApiRouteHandler<Record<string, unknown>, unknown, never>
+=======
+>>>>>>> 9bfa5961e06d657d067cc2055803dd95cbf3a00c
     'UserSignUp': ApiRouteHandler<Record<string, unknown>, unknown, never>
     'user': ApiRouteHandler<Record<string, unknown>, unknown, never>
   }
